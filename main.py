@@ -12,6 +12,10 @@ LINE = "I got stuck in traffic behind a hearse, and it felt rude to overtake."
 
 
 def main() -> None:
+    # Enforce the competition's gate in-code, so a future edit that breaks
+    # it fails loudly instead of silently submitting an invalid entry.
+    if not (1 <= len(LINE) <= 140) or "\n" in LINE or not LINE.strip():
+        raise SystemExit("entry line fails the 1-140 char single-line gate")
     os.makedirs("/output", exist_ok=True)
     # No trailing newline: the gate counts the file's characters (1-140),
     # and the judge reads the text exactly as written.
